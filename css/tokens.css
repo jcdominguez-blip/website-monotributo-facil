@@ -1,0 +1,150 @@
+/* ==========================================================================
+   MONOTRIBUTO FÁCIL — DESIGN SYSTEM · TOKENS v1.0
+   Fuente: Manual de marca MF + Brandbook de comunicación + Brochure 2026.
+   Regla de esta versión: el negro puro del manual se reemplaza por
+   BORDO #441F00 en todos sus usos (texto, fondos oscuros, acromático).
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. COLOR · Paleta institucional ---------------------------- */
+  /* Primario — Naranja MF (Pantone P 20-8 C · CMYK 0/62/94/0 · RGB 255/123/0) */
+  --mf-orange:        #ff7b00;
+  --mf-orange-700:    #c75f00;   /* presionado / texto naranja sobre crema chico */
+  --mf-orange-600:    #e86f00;   /* hover */
+  --mf-orange-400:    #ff9633;
+  --mf-orange-300:    #ffb066;
+  --mf-orange-200:    #ffd2a6;
+  --mf-orange-100:    #ffe9d4;   /* burbuja de chat saliente, sticky notes */
+  --mf-orange-50:     #fff4ea;
+
+  /* Secundario — Blanco */
+  --mf-white:         #ffffff;
+
+  /* Complementario — Bordo (reemplaza al negro #000) */
+  --mf-bordo:         #441f00;
+  --mf-bordo-900:     #2e1500;   /* sombras profundas */
+  --mf-bordo-800:     #441f00;
+  --mf-bordo-700:     #5a2d0c;
+  --mf-bordo-600:     #74431f;
+  --mf-bordo-400:     #a07b5f;   /* texto secundario sobre crema */
+  --mf-bordo-200:     #d6c4b4;
+  --mf-bordo-a10:     rgb(68 31 0 / .10);
+  --mf-bordo-a20:     rgb(68 31 0 / .20);
+  --mf-bordo-a60:     rgb(68 31 0 / .60);
+
+  /* Neutros cálidos (fondos del brochure) */
+  --mf-cream:         #efeae3;   /* fondo base de página */
+  --mf-cream-200:     #e5ded4;   /* fondo alterno / líneas */
+  --mf-cream-50:      #f7f4ef;
+  --mf-paper:         #fbf9f6;
+
+  /* Roles semánticos */
+  --c-bg:             var(--mf-cream);
+  --c-surface:        var(--mf-white);
+  --c-ink:            var(--mf-bordo);
+  --c-ink-soft:       var(--mf-bordo-600);
+  --c-ink-muted:      var(--mf-bordo-400);
+  --c-accent:         var(--mf-orange);
+  --c-on-accent:      var(--mf-white);
+  --c-line:           var(--mf-bordo-a20);
+  --c-focus:          var(--mf-orange);
+  --c-success:        #2f7d32;   /* sólo para estados del sistema (CAE ✓) */
+
+  /* ---------- 2. TIPOGRAFÍA ---------------------------------------------- */
+  /* Display / H1 / titulares: Dazzle Unicase — SIEMPRE en mayúsculas (manual) */
+  --font-display: "dazzle-unicase", "Arial Black", system-ui, sans-serif;
+  /* Lectura: Google Sans */
+  --font-body: "Google Sans", "Product Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Anotaciones manuscritas (recurso de collage, uso mínimo) */
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  --fw-light: 300;  --fw-regular: 400;  --fw-medium: 500;  --fw-bold: 700;
+
+  /* Escala fluida (min @ 375px → max @ 1600px) */
+  --fs-mega:   clamp(3.25rem, 10.5vw, 11.5rem);  /* palabras gigantes (1 palabra por línea) */   /* palabras gigantes */
+  --fs-display:clamp(2.5rem,  7vw,   8rem);     /* hero: Dazzle es ancha, ~.78em por letra */   /* hero */
+  --fs-h1:     clamp(2.1rem, 4.8vw, 5rem);
+  --fs-h2:     clamp(1.8rem, 3.6vw, 3.5rem);
+  --fs-h3:     clamp(1.3rem, 2vw,   1.9rem);
+  --fs-h4:     clamp(1.15rem,1.5vw, 1.5rem);
+  --fs-lead:   clamp(1.125rem,1.5vw, 1.5rem);
+  --fs-body:   clamp(1rem,   1.05vw, 1.125rem);
+  --fs-small:  .875rem;
+  --fs-eyebrow:.78rem;
+
+  --lh-display: .96;   /* deja lugar a tildes en mayúscula (Á É Í Ó Ú) */
+  --lh-heading: 1;
+  --lh-body:    1.5;
+  --ls-display: -.01em;
+  --ls-eyebrow: .16em;
+
+  /* ---------- 3. ESPACIO / LAYOUT ---------------------------------------- */
+  --sp-1: .25rem;  --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1rem;
+  --sp-5: 1.5rem;  --sp-6: 2rem;   --sp-7: 3rem;   --sp-8: 4rem;
+  --sp-9: 6rem;    --sp-10: 8rem;  --sp-11: 12rem;
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --maxw:   1520px;
+  --section-y: clamp(5rem, 12vw, 11rem);
+
+  /* ---------- 4. FORMA ---------------------------------------------------- */
+  --r-xs: 8px;  --r-sm: 14px;  --r-md: 22px;  --r-lg: 32px;  --r-xl: 48px;
+  --r-pill: 999px;
+  /* Recurso gráfico de marca: borde festoneado (scallop) */
+  --scallop-size: clamp(36px, 4.4vw, 72px);  /* diámetro de cada pestaña */
+
+  /* ---------- 5. ELEVACIÓN (sombras teñidas de bordo, nunca negras) ------- */
+  --sh-1: 0 1px 2px rgb(68 31 0 / .08), 0 2px 8px rgb(68 31 0 / .06);
+  --sh-2: 0 6px 18px rgb(68 31 0 / .12), 0 2px 4px rgb(68 31 0 / .08);
+  --sh-3: 0 24px 60px -12px rgb(68 31 0 / .30), 0 8px 18px rgb(68 31 0 / .10);
+  --sh-sticker: 0 10px 22px -6px rgb(68 31 0 / .35);
+
+  /* ---------- 6. MOVIMIENTO ---------------------------------------------- */
+  /* Curvas (adaptadas del lenguaje de referencia) */
+  --ease-pop:     cubic-bezier(.34, 1.56, .64, 1);   /* back-out: stickers, botones */
+  --ease-pop-soft:cubic-bezier(.34, 1.25, .64, 1);
+  --ease-ripple:  cubic-bezier(.3, .45, .3, 1);      /* ripple de botón circular */
+  --ease-out:     cubic-bezier(.16, .84, .3, 1);     /* reveals */
+  --ease-expo:    cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out:  cubic-bezier(.65, 0, .35, 1);      /* telones / transiciones */
+  --ease-std:     cubic-bezier(.4, 0, .2, 1);
+
+  --dur-1: .18s;  --dur-2: .3s;  --dur-3: .45s;  --dur-4: .8s;  --dur-5: 1.3s;
+  --stagger-char: 35ms;
+
+  /* ---------- 7. CAPAS ---------------------------------------------------- */
+  --z-base: 1; --z-float: 10; --z-nav: 50; --z-menu: 80; --z-cursor: 120; --z-loader: 200;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: .01s; --dur-2: .01s; --dur-3: .01s; --dur-4: .01s; --dur-5: .01s; }
+}
+
+/* ---------- Utilidades del sistema --------------------------------------- */
+.t-display, .t-h1, .t-h2, .t-h3, .t-mega {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-display);
+  font-weight: var(--fw-bold);
+}
+.t-mega    { font-size: var(--fs-mega);    line-height: var(--lh-display); }
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); }
+.t-h1      { font-size: var(--fs-h1);      line-height: var(--lh-heading); }
+.t-h2      { font-size: var(--fs-h2);      line-height: var(--lh-heading); }
+.t-h3      { font-size: var(--fs-h3);      line-height: 1; font-weight: var(--fw-medium); }
+.t-lead    { font-size: var(--fs-lead); line-height: 1.4; }
+.t-eyebrow {
+  font-family: var(--font-body); font-weight: var(--fw-bold);
+  font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase; color: var(--c-accent);
+}
+.t-hand { font-family: var(--font-hand); font-weight: 700; }
+
+/* Festón (scallop) — borde de pestañas redondeadas. Usar en divisores. */
+.scallop {
+  --c: var(--mf-orange);
+  height: calc(var(--scallop-size) / 2);
+  background:
+    radial-gradient(circle at 50% 100%, var(--c) calc(var(--scallop-size) / 2 - .5px), transparent calc(var(--scallop-size) / 2))
+    0 0 / var(--scallop-size) 100% repeat-x;
+}
+.scallop--down { transform: scaleY(-1); }

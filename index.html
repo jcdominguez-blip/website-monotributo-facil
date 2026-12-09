@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monotributo Fácil — Tu monotributo, resuelto por WhatsApp</title>
+  <meta name="description" content="Facturás, ves tu deuda, generás el pago y recibís las comunicaciones de ARCA escribiendo en un chat. Sin entrar a ARCA y sin instalar nada.">
+  <meta name="theme-color" content="#ff7b00">
+  <link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Dazzle Unicase (Adobe Fonts) + Google Sans (lectura) + Caveat (anotaciones) -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/vey8jmq.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
+
+  <link rel="preload" as="image" href="img/hero.webp">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ============ SPRITE DE ÍCONOS (línea naranja, trazo 1.8) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-debt" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.5 5.3 15A7.5 7.5 0 1 1 9 18.4L4 18.5Z"/><path d="M9 11h6M9 8.5h4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2A4.5 4.5 0 0 1 21 18.5"/></symbol>
+    <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 9.5h18"/><path d="M7 14.5h2.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.4-9 6 6 0 0 1 11.5 1.7A3.7 3.7 0 0 1 17.5 18.5H7Z"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 8.5-8.5M16.5 5.5 19 8M14.5 7.5 16.5 9.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8.5 6H18v9.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1-1-2L9 8.5Z" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ PRELOADER · telón naranja con borde festoneado ============ -->
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__sheet">
+    <div class="preloader__mark">
+      <div class="flip">
+        <img class="flip__face flip__face--front" src="img/simbolo.svg" alt="">
+        <img class="flip__face flip__face--back"  src="img/simbolo.svg" alt="">
+        <span class="flip__sheen"></span>
+      </div>
+    </div>
+    <div class="preloader__count"><span class="js-count">0</span>%</div>
+    <div class="preloader__edge scallop"></div>
+  </div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" aria-hidden="true">
+  <svg class="cursor__arrow" width="44" height="48" viewBox="0 0 44 48"><path d="M4 3.5 39 21.2 23.6 25.4 16.6 41.8 4 3.5Z" fill="#441f00" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+  <span class="cursor__label">Escribinos</span>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="Monotributo Fácil — inicio">
+    <img src="img/logo-canonico.svg" alt="Monotributo Fácil" width="170" height="44">
+  </a>
+  <a class="nav__cta btn-pill" href="https://wa.me/5491130909684?text=Hola%2C%20quiero%20empezar%20con%20Monotributo%20F%C3%A1cil" target="_blank" rel="noopener" data-cursor="Escribinos">
+    <svg class="ico"><use href="#i-wa"/></svg><span class="roll" data-roll>Empezar por WhatsApp</span>
+  </a>
+</header>
+
+<!-- Menú colgante: "TIRÁ" -->
+<nav class="pull" aria-label="Menú principal">
+  <div class="pull__panel" id="pull-panel">
+    <ul class="pull__list">
+      <li><a href="#que-es" class="menu-link"><span class="menu-thumb"><img src="img/foto-gorro-rojo.webp" alt=""></span><span class="menu-label">Qué es</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#solucion" class="menu-link"><span class="menu-thumb"><img src="img/foto-tablet.webp" alt=""></span><span class="menu-label">La solución</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#pasos" class="menu-link"><span class="menu-thumb"><img src="img/foto-entusiasta.webp" alt=""></span><span class="menu-label">Tres pasos</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#servicios" class="menu-link"><span class="menu-thumb"><img src="img/foto-amarillo.webp" alt=""></span><span class="menu-label">Servicios</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#planes" class="menu-link"><span class="menu-thumb"><img src="img/foto-delivery.webp" alt=""></span><span class="menu-label">Planes</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#hablemos" class="menu-link"><span class="menu-thumb"><img src="img/foto-confundido.webp" alt=""></span><span class="menu-label">Hablemos</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="pull__tab" aria-expanded="false" aria-controls="pull-panel">
+    <span class="pull__tab-text">Tirá</span>
+    <span class="pull__tab-dash" aria-hidden="true"></span>
+  </button>
+</nav>
+
+<!-- Interruptor de movimiento -->
+<button class="motion-toggle" aria-pressed="true" title="Activar / pausar animaciones">
+  <span class="motion-toggle__track"><span class="motion-toggle__knob"></span></span>
+  <span class="motion-toggle__label">Movimiento</span>
+</button>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main id="top">
+
+  <!-- =================================================================== -->
+  <!-- 1 · HERO                                                            -->
+  <!-- =================================================================== -->
+  <section class="hero" data-theme="cream">
+    <h1 class="hero__title t-display" aria-label="Tu monotributo, resuelto por WhatsApp">
+      <span class="line"><span class="word">Tu</span> <span class="word">monotributo</span></span>
+      <span class="line"><span class="word">resuelto</span> <img class="hero__mark" src="img/simbolo.svg" alt=""> <span class="word">por</span></span>
+      <span class="line line--accent"><span class="word">WhatsApp</span></span>
+    </h1>
+
+    <div class="hero__stage">
+      <div class="hero__arc"></div>
+      <img class="hero__person" src="img/hero.webp" alt="Hombre sonriente mostrando en su celular un chat de Monotributo Fácil" width="1800" height="1508">
+      <canvas class="hero__3d" aria-hidden="true"></canvas>
+
+      <div class="hero__bubble hero__bubble--a"><b>Categoría sugerida: D</b><span>Excedido por $4.770.855</span></div>
+      <div class="hero__bubble hero__bubble--b"><svg class="ico"><use href="#i-check"/></svg>Factura C emitida · CAE</div>
+
+      <div class="hero__foot">
+        <a class="btn-orb" href="https://wa.me/5491130909684?text=Hola%2C%20quiero%20empezar%20con%20Monotributo%20F%C3%A1cil" target="_blank" rel="noopener" data-cursor="Escribinos">
+          <span class="btn-orb__label">Escri<br>binos</span>
+          <svg class="btn-orb__arrow"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero__scroll"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 2 · COLLAGE · QUÉ ES                                                -->
+  <!-- =================================================================== -->
+  <section class="collage" id="que-es" data-theme="cream">
+    <div class="collage__intro">
+      <h2 class="t-h1 js-split">Qué es<br>Monotributo Fácil</h2>
+    </div>
+
+    <div class="collage__board">
+      <!-- Lista de tareas que se tacha al hacer scroll -->
+      <div class="c-item note" data-speed="1.15" data-rot="-6">
+        <span class="tape tape--tl"></span>
+        <p class="note__title t-hand">Pendientes del mes</p>
+        <ul class="note__list">
+          <li><span>Hacer la factura</span></li>
+          <li><span>Ver si debo algo</span></li>
+          <li><span>Pagar el VEP</span></li>
+          <li><span>Bajar la constancia</span></li>
+          <li><span>¿Me recategorizo?</span></li>
+        </ul>
+        <p class="note__done t-hand">¡todo por chat!</p>
+      </div>
+
+      <!-- Tarjeta grande bordo -->
+      <div class="c-item kraft" data-speed=".9" data-rot="2">
+        <span class="tape tape--tr"></span><span class="tape tape--bl"></span>
+        <p class="kraft__text t-h2">Facturás, ves tu deuda, generás el pago y recibís ARCA <em>escribiendo en un chat.</em></p>
+        <p class="kraft__sub">Sin entrar a ARCA y sin instalar nada.</p>
+      </div>
+
+      <!-- Comprobante -->
+      <div class="c-item receipt" data-speed="1.3" data-rot="7">
+        <svg class="clip" viewBox="0 0 40 90" aria-hidden="true"><path d="M27 20v44a9 9 0 0 1-18 0V14a6 6 0 0 1 12 0v46a3 3 0 0 1-6 0V22" fill="none" stroke="#a07b5f" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <p class="receipt__type">Factura C</p>
+        <p class="receipt__n">N° 0003-00000148</p>
+        <dl>
+          <div><dt>Cliente</dt><dd>Consumidor final</dd></div>
+          <div><dt>Concepto</dt><dd>Servicios</dd></div>
+          <div><dt>Total</dt><dd><b>$85.000</b></dd></div>
+        </dl>
+        <p class="receipt__cae"><svg class="ico"><use href="#i-check"/></svg> CAE autorizado ante ARCA</p>
+      </div>
+
+      <!-- Chat -->
+      <div class="c-item chatcard" data-speed="1.05" data-rot="-3">
+        <div class="bubble bubble--out">Hola! quiero hacer una factura</div>
+        <div class="bubble bubble--in">¡Hola! 👋 ¿A quién se la hacés? Pasame el CUIT o escribí <b>CF</b>.</div>
+        <div class="bubble bubble--out">CF · $85.000 · servicios</div>
+        <div class="typing"><i></i><i></i><i></i></div>
+      </div>
+
+      <!-- Foto con cinta -->
+      <figure class="c-item polaroid" data-speed=".8" data-rot="5">
+        <span class="tape tape--tc"></span>
+        <img src="img/foto-gorro-rojo.webp" alt="Mujer sonriente con gorro mirando su celular" loading="lazy">
+        <figcaption class="t-hand">sin portales, sin claves</figcaption>
+      </figure>
+
+      <!-- Stickers -->
+      <span class="c-item sticker sticker--a" data-speed="1.4" data-rot="-10">Personas detrás del chat</span>
+      <span class="c-item sticker sticker--b" data-speed="1.2" data-rot="8">Facturación oficial ante ARCA</span>
+      <span class="c-item sticker sticker--c" data-speed="1.5" data-rot="-4">Operado por TRAMA DIGITAL</span>
+      <img class="c-item stamp" data-speed="1.6" data-rot="14" src="img/simbolo.svg" alt="">
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 3 · BANDA ONDULADA CON MARQUESINA                                   -->
+  <!-- =================================================================== -->
+  <section class="tapes" aria-label="Vos trabajá. Nosotros nos ocupamos.">
+    <div class="tape-strip tape-strip--a"><div class="tape-strip__track"><span>Vos trabajá</span><i>✺</i><span>Nosotros nos ocupamos</span><i>✺</i><span>Sin ARCA</span><i>✺</i><span>Sin apps</span><i>✺</i><span>Sin esperas</span><i>✺</i><span>Vos trabajá</span><i>✺</i><span>Nosotros nos ocupamos</span><i>✺</i><span>Sin ARCA</span><i>✺</i><span>Sin apps</span><i>✺</i><span>Sin esperas</span><i>✺</i><span>Vos trabajá</span><i>✺</i><span>Nosotros nos ocupamos</span><i>✺</i><span>Sin ARCA</span><i>✺</i><span>Sin apps</span><i>✺</i><span>Sin esperas</span><i>✺</i><span>Vos trabajá</span><i>✺</i><span>Nosotros nos ocupamos</span><i>✺</i><span>Sin ARCA</span><i>✺</i><span>Sin apps</span><i>✺</i><span>Sin esperas</span><i>✺</i></div></div>
+    <div class="tape-strip tape-strip--b" aria-hidden="true"><div class="tape-strip__track"><span>Facturás</span><i>✺</i><span>Pagás</span><i>✺</i><span>Te enterás</span><i>✺</i><span>Todo por WhatsApp</span><i>✺</i><span>Facturás</span><i>✺</i><span>Pagás</span><i>✺</i><span>Te enterás</span><i>✺</i><span>Todo por WhatsApp</span><i>✺</i><span>Facturás</span><i>✺</i><span>Pagás</span><i>✺</i><span>Te enterás</span><i>✺</i><span>Todo por WhatsApp</span><i>✺</i><span>Facturás</span><i>✺</i><span>Pagás</span><i>✺</i><span>Te enterás</span><i>✺</i><span>Todo por WhatsApp</span><i>✺</i><span>Facturás</span><i>✺</i><span>Pagás</span><i>✺</i><span>Te enterás</span><i>✺</i><span>Todo por WhatsApp</span><i>✺</i></div></div>
+    <div class="badge-spin" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="badge-c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+        <text><textPath href="#badge-c">ATENCIÓN 24/7 ✺ POR WHATSAPP ✺ CON PERSONAS ✺ </textPath></text></svg>
+      <img src="img/simbolo.svg" alt="">
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 4 · EL PROBLEMA                                                     -->
+  <!-- =================================================================== -->
+  <section class="problem" id="problema" data-theme="cream">
+    <div class="problem__head">
+      <h2 class="problem__statement t-h1 js-words">El problema no es el impuesto. Es todo lo que genera alrededor: <em>tiempo, dudas y riesgo.</em></h2>
+    </div>
+    <img class="problem__person" src="img/frustracion.webp" alt="Mujer frustrada frente a su notebook" loading="lazy">
+
+    <div class="costs">
+      <div class="costs__deck">
+        <article class="cost" style="--r:-7deg"><svg class="ico-lg"><use href="#i-clock"/></svg><h3>Tiempo</h3><p>Horas de portal, claves y trámites.</p></article>
+        <article class="cost" style="--r:4deg"><svg class="ico-lg"><use href="#i-question"/></svg><h3>Dudas</h3><p>Nadie sabe con certeza qué corresponde.</p></article>
+        <article class="cost" style="--r:-3deg"><svg class="ico-lg"><use href="#i-alert"/></svg><h3>Errores</h3><p>Un error de categoría se paga caro.</p></article>
+        <article class="cost" style="--r:6deg"><svg class="ico-lg"><use href="#i-debt"/></svg><h3>Deudas</h3><p>Aparecen cuando ya generaron intereses.</p></article>
+        <article class="cost" style="--r:-5deg"><svg class="ico-lg"><use href="#i-calendar"/></svg><h3>Vencimientos</h3><p>Dependen de que alguien se acuerde.</p></article>
+        <article class="cost cost--answer" style="--r:2deg"><img src="img/simbolo.svg" alt=""><h3 class="t-h3">Nos ocupamos de todo eso.</h3></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 5 · DEL PROBLEMA A LA SOLUCIÓN · slider                             -->
+  <!-- =================================================================== -->
+  <section class="swap" id="swap" data-theme="orange">
+    <div class="swap__top scallop scallop--down" style="--c: var(--mf-cream)"></div>
+
+    <header class="swap__head">
+      <p class="swap__count"><span class="js-swap-i">01</span> / 05</p>
+    </header>
+
+    <div class="swap__stage">
+      <p class="swap__ghost t-mega" aria-hidden="true"><span class="js-ghost">Portal</span></p>
+
+      <figure class="swap__photo swap__photo--l"><span class="tape tape--tc"></span><img src="img/foto-tablet.webp" alt="" loading="lazy"></figure>
+      <figure class="swap__photo swap__photo--r"><span class="tape tape--tc"></span><img src="img/foto-entusiasta.webp" alt="" loading="lazy"></figure>
+
+      <div class="swap__disc">
+        <div class="swap__disc-inner">
+          <p class="swap__before"><span class="disc-label">Lo que pasa hoy</span><span class="js-before">Hay que entrar al portal de ARCA.</span></p>
+          <p class="swap__after"><span class="disc-label">Con Monotributo Fácil</span><span class="js-after t-h3">Lo hacés por WhatsApp, sin portales ni apps.</span></p>
+        </div>
+      </div>
+
+      <ul class="swap__tags">
+        <li>#SinPortales</li><li>#SinApps</li><li>#ConPersonas</li>
+      </ul>
+
+      <div class="swap__rail" role="tablist" aria-label="Situaciones">
+        <button role="tab" aria-selected="true"  data-i="0"><svg><use href="#i-chat"/></svg></button>
+        <button role="tab" aria-selected="false" data-i="1"><svg><use href="#i-bell"/></svg></button>
+        <button role="tab" aria-selected="false" data-i="2"><svg><use href="#i-debt"/></svg></button>
+        <button role="tab" aria-selected="false" data-i="3"><svg><use href="#i-invoice"/></svg></button>
+        <button role="tab" aria-selected="false" data-i="4"><svg><use href="#i-people"/></svg></button>
+      </div>
+
+      <button class="btn-orb btn-orb--light swap__next" data-cursor="Siguiente">
+        <span class="btn-orb__label">Ver<br>más</span>
+        <svg class="btn-orb__arrow"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 6 · LA SOLUCIÓN · statement + canales                               -->
+  <!-- =================================================================== -->
+  <section class="solution" id="solucion" data-theme="cream">
+    <div class="curtain" aria-hidden="true"></div>
+    <h2 class="solution__statement t-h1 js-words">La simplicidad de WhatsApp, con <em>personas detrás</em> cuando las necesitás.</h2>
+
+    <div class="channels">
+      <article class="channel">
+        <div class="channel__ico"><svg><use href="#i-wa"/></svg></div>
+        <h3 class="t-h3">WhatsApp</h3>
+        <p>Todo se resuelve en el chat que ya usás. Sin apps, sin portales y sin esperas.</p>
+      </article>
+      <article class="channel">
+        <div class="channel__ico"><svg><use href="#i-bolt"/></svg></div>
+        <h3 class="t-h3">Automatización</h3>
+        <p>Facturas, VEP, constancias y deuda, en pocos mensajes.</p>
+      </article>
+      <article class="channel">
+        <div class="channel__ico"><svg><use href="#i-people"/></svg></div>
+        <h3 class="t-h3">Personas</h3>
+        <p>Escribís <b>ASESOR</b> y te contesta alguien del equipo.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 7 · TRES PASOS · pin horizontal con palabras gigantes               -->
+  <!-- =================================================================== -->
+  <section class="giant" id="pasos" data-theme="cream">
+    <div class="giant__track">
+      <div class="giant__panel">
+        <h3 class="giant__word t-mega"><span class="giant__n">①</span>Escribinos</h3>
+        <figure class="g-card g-card--photo" style="--x:47%;--y:42%;--r:-6deg"><span class="tape tape--tc"></span><img src="img/foto-amarillo.webp" alt="" loading="lazy"></figure>
+        <div class="g-card g-card--chat" style="--x:69%;--y:50%;--r:4deg">
+          <div class="bubble bubble--out">Hola</div>
+          <div class="bubble bubble--in">¡Bienvenido! Para empezar, aceptá los <u>términos y condiciones</u> ✅</div>
+        </div>
+        <p class="g-note t-hand" style="--x:18%;--y:58%">mandás “hola” y listo<svg viewBox="0 0 120 60"><path d="M4 8 C 40 4, 80 20, 110 50 M96 48l14 3-3-14"/></svg></p>
+        <p class="g-desc" style="--x:8%;--y:76%"><b>Paso 01</b> Nos escribís por WhatsApp y aceptás los términos.</p>
+      </div>
+      <div class="giant__panel">
+        <h3 class="giant__word t-mega"><span class="giant__n">②</span>Autorizás</h3>
+        <div class="g-card g-card--secure" style="--x:46%;--y:44%;--r:5deg">
+          <svg class="ico-lg"><use href="#i-lock"/></svg>
+          <p><b>Página segura</b>Tu clave fiscal se usa una vez y <u>no se guarda</u>.</p>
+        </div>
+        <figure class="g-card g-card--photo" style="--x:71%;--y:40%;--r:-4deg"><span class="tape tape--tc"></span><img src="img/foto-delivery.webp" alt="" loading="lazy"></figure>
+        <p class="g-note t-hand" style="--x:30%;--y:62%">activás el abono<svg viewBox="0 0 120 60"><path d="M110 8 C 80 4, 40 20, 10 50 M24 48l-14 3 3-14"/></svg></p>
+        <p class="g-desc" style="--x:8%;--y:76%"><b>Paso 02</b> Activás el abono y nos autorizás en ARCA desde una página segura.</p>
+      </div>
+      <div class="giant__panel">
+        <h3 class="giant__word t-mega"><span class="giant__n">③</span>Facturás</h3>
+        <div class="g-card g-card--chat" style="--x:45%;--y:42%;--r:-5deg">
+          <div class="bubble bubble--out">FACTURA</div>
+          <div class="bubble bubble--in">Listo ✅ Tu Factura C fue emitida. Te mando el PDF 📄</div>
+        </div>
+        <img class="g-card g-card--cut" style="--x:71%;--y:46%;--r:0deg" src="img/sonrisa-gorro.webp" alt="" loading="lazy">
+        <p class="g-note t-hand" style="--x:24%;--y:62%">¡tu primera factura!<svg viewBox="0 0 120 60"><path d="M4 50 C 40 54, 80 40, 110 10 M96 12l14-3-3 14"/></svg></p>
+        <p class="g-desc" style="--x:8%;--y:76%"><b>Paso 03</b> Escribís FACTURA y hacés tu primera factura desde el chat.</p>
+      </div>
+    </div>
+    <div class="giant__progress"><i></i></div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 8 · SERVICIOS · teléfono sticky con chats                           -->
+  <!-- =================================================================== -->
+  <section class="services" id="servicios" data-theme="orange">
+    <div class="services__top scallop scallop--down" style="--c: var(--mf-cream)"></div>
+    <div class="services__grid">
+      <div class="services__phone-col">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__bar">
+            <img src="img/simbolo.svg" alt="">
+            <div><b>Monotributo Fácil</b><span class="js-status">en línea</span></div>
+          </div>
+          <div class="phone__chat js-chat" aria-live="polite"></div>
+          <div class="phone__input"><span>Escribí un mensaje</span><i><svg><use href="#i-wa"/></svg></i></div>
+        </div>
+        <div class="phone__shadow"></div>
+      </div>
+
+      <div class="services__list">
+        <header>
+          <h2 class="t-h1 js-split">Lo que resolvés desde el chat</h2>
+          <p class="t-lead">1 chat es todo lo que necesitás para facturar, pagar y recibir ARCA.</p>
+        </header>
+        <article class="svc" data-chat="factura"><span class="svc__n">01</span><svg class="ico-lg"><use href="#i-invoice"/></svg><div><h3 class="t-h3">Facturación</h3><p>Factura C, notas de crédito y débito. Con CUIT, el cliente se completa solo.</p></div></article>
+        <article class="svc" data-chat="deuda"><span class="svc__n">02</span><svg class="ico-lg"><use href="#i-debt"/></svg><div><h3 class="t-h3">Deuda</h3><p>Cuánto debés, con intereses. El bot te puede avisar cuando detecta deuda.</p></div></article>
+        <article class="svc" data-chat="vep"><span class="svc__n">03</span><svg class="ico-lg"><use href="#i-card"/></svg><div><h3 class="t-h3">VEP</h3><p>Red Link, Banelco o QR de Mercado Pago. Te llega el VEP en PDF con QR.</p></div></article>
+        <article class="svc" data-chat="constancia"><span class="svc__n">04</span><svg class="ico-lg"><use href="#i-doc"/></svg><div><h3 class="t-h3">Constancia</h3><p>Tu constancia de inscripción en PDF, en segundos.</p></div></article>
+        <article class="svc" data-chat="arca"><span class="svc__n">05</span><svg class="ico-lg"><use href="#i-bell"/></svg><div><h3 class="t-h3">ARCA</h3><p>Las comunicaciones te llegan al chat, con su PDF.</p></div></article>
+        <article class="svc" data-chat="categoria"><span class="svc__n">06</span><svg class="ico-lg"><use href="#i-chart"/></svg><div><h3 class="t-h3">Categoría</h3><p>Lo que facturaste en 12 meses y si te conviene recategorizarte.</p></div></article>
+        <article class="svc" data-chat="asesor"><span class="svc__n">07</span><svg class="ico-lg"><use href="#i-people"/></svg><div><h3 class="t-h3">Asesor</h3><p>Escribís ASESOR y te contesta una persona del equipo.</p></div></article>
+      </div>
+    </div>
+    <div class="services__bottom scallop" style="--c: var(--mf-bordo)"></div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 9 · SEGURIDAD                                                       -->
+  <!-- =================================================================== -->
+  <section class="security" id="seguridad" data-theme="bordo">
+    <div class="security__head">
+      <h2 class="t-h1 js-split">Tus datos,<br>bien cuidados.</h2>
+    </div>
+    <div class="badges">
+      <div class="badge-drop"><svg class="ico-lg"><use href="#i-lock"/></svg><b>Cifrado AES-256</b><span>Estándar bancario</span></div>
+      <div class="badge-drop"><svg class="ico-lg"><use href="#i-cloud"/></svg><b>Backups diarios</b><span>Cifrados</span></div>
+      <div class="badge-drop"><svg class="ico-lg"><use href="#i-shield"/></svg><b>Firewall activo</b><span>Monitoreo automatizado</span></div>
+      <div class="badge-drop"><svg class="ico-lg"><use href="#i-key"/></svg><b>Clave fiscal</b><span>La ponés una vez y no se guarda</span></div>
+    </div>
+    <p class="security__banner"><svg class="ico"><use href="#i-check"/></svg> Comprobantes oficiales emitidos ante ARCA, con CAE.</p>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 10 · PLANES                                                         -->
+  <!-- =================================================================== -->
+  <section class="plans" id="planes" data-theme="cream">
+    <div class="plans__top scallop scallop--down" style="--c: var(--mf-bordo)"></div>
+    <header class="plans__head">
+      <h2 class="t-h1 js-split">Un precio claro.<br>Sin permanencia.</h2>
+    </header>
+    <div class="plans__grid">
+      <article class="plan plan--main" data-tilt>
+        <span class="plan__flag">Más elegido</span>
+        <h3 class="t-h3">Monotributista</h3>
+        <p class="plan__price"><span class="plan__cur">$</span><span class="js-price" data-to="7999">7.999</span><span class="plan__per">/mes</span></p>
+        <p class="plan__iva">IVA incluido</p>
+        <ul>
+          <li>Facturación electrónica con CAE</li><li>Deuda y VEP desde el chat</li><li>Constancia y comunicaciones ARCA</li><li>Alertas y seguimiento</li><li>Asesor por WhatsApp</li>
+        </ul>
+        <a class="btn-pill btn-pill--light" href="https://wa.me/5491130909684?text=Hola%2C%20quiero%20el%20Plan%20Monotributista" target="_blank" rel="noopener" data-cursor="Elegir"><span class="roll" data-roll>Elegir plan</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan" data-tilt>
+        <h3 class="t-h3">Sueldos y empleados</h3>
+        <p class="plan__price plan__price--sm">Honorarios aparte</p>
+        <p class="plan__note">Liquidación de sueldos y cargas sociales. Se deriva a un estudio contable.</p>
+        <a class="btn-pill" href="https://wa.me/5491130909684?text=Hola%2C%20quiero%20consultar%20por%20Sueldos%20y%20empleados" target="_blank" rel="noopener" data-cursor="Consultar"><span class="roll" data-roll>Consultar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan" data-tilt>
+        <h3 class="t-h3">Convenio Multilateral</h3>
+        <p class="plan__price plan__price--sm">Honorarios aparte</p>
+        <p class="plan__note">Si operás en más de una provincia. Se deriva a un estudio contable.</p>
+        <a class="btn-pill" href="https://wa.me/5491130909684?text=Hola%2C%20quiero%20consultar%20por%20Convenio%20Multilateral" target="_blank" rel="noopener" data-cursor="Consultar"><span class="roll" data-roll>Consultar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+    <p class="plans__legal">Los dos últimos se derivan a un estudio contable. Sin permanencia. Información orientativa: verificá siempre en ARCA. Monotributo Fácil no reemplaza el asesoramiento profesional.</p>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 11 · PARA QUIÉN ES                                                  -->
+  <!-- =================================================================== -->
+  <section class="who" id="para-quien" data-theme="cream">
+    <header class="who__head">
+      <h2 class="t-h1 js-split">Para el que<br>factura y quiere seguir trabajando.</h2>
+    </header>
+    <div class="who__grid">
+      <article class="who-card"><div class="who-card__face"><img src="img/delivery.webp" alt="" loading="lazy"></div><h3 class="t-h3">Servicios</h3><p>Trabajás por hora o por proyecto.</p><svg class="who-card__arrow"><use href="#i-arrow"/></svg></article>
+      <article class="who-card"><div class="who-card__face"><img src="img/confundido.webp" alt="" loading="lazy"></div><h3 class="t-h3">Productos</h3><p>Vendés y necesitás facturar rápido.</p><svg class="who-card__arrow"><use href="#i-arrow"/></svg></article>
+      <article class="who-card"><div class="who-card__face"><img src="img/sonrisa-gorro.webp" alt="" loading="lazy"></div><h3 class="t-h3">Primera vez</h3><p>Recién empezás con el monotributo.</p><svg class="who-card__arrow"><use href="#i-arrow"/></svg></article>
+      <article class="who-card"><div class="who-card__face"><img src="img/hombre-denim.webp" alt="" loading="lazy"></div><h3 class="t-h3">Ya facturan</h3><p>Querés dejar de entrar a ARCA.</p><svg class="who-card__arrow"><use href="#i-arrow"/></svg></article>
+    </div>
+    <p class="who__banner">No reemplaza a un contador. Sueldos, Convenio Multilateral e inscripciones se derivan a un estudio.</p>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 12 · DÓNDE NOS PARAMOS                                              -->
+  <!-- =================================================================== -->
+  <section class="stance" data-theme="cream">
+    <div class="stance__grid">
+      <div class="stance__no">
+        <span class="pill-label">No somos</span>
+        <p class="t-h2 strike"><span>Un estudio contable tradicional</span></p>
+        <p class="t-h2 strike"><span>Una aplicación impersonal</span></p>
+      </div>
+      <div class="stance__yes">
+        <span class="pill-label pill-label--orange">Somos</span>
+        <p class="t-h1 js-words">El servicio que resuelve tu monotributo <em>en el chat que ya usás.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 13 · PREGUNTAS                                                      -->
+  <!-- =================================================================== -->
+  <section class="faq" id="preguntas" data-theme="cream">
+    <header><h2 class="t-h2">¿Tenés dudas?</h2></header>
+    <div class="faq__list">
+      <details><summary>¿Las facturas son válidas ante ARCA?<svg><use href="#i-plus"/></svg></summary><p>Sí. Se emiten a través de los servicios oficiales de ARCA y cada comprobante tiene su CAE. Es la misma factura que harías desde el portal, pero desde el chat.</p></details>
+      <details><summary>¿Es seguro darles mis datos fiscales?<svg><use href="#i-plus"/></svg></summary><p>Tus datos se cifran con AES-256, hay backups diarios cifrados y firewall activo. La clave fiscal la ponés una vez en una página segura y no se guarda.</p></details>
+      <details><summary>¿Necesito instalar algo?<svg><use href="#i-plus"/></svg></summary><p>No. Todo funciona desde WhatsApp, que ya tenés. Sin apps ni portales.</p></details>
+      <details><summary>¿Puedo cancelar cuando quiera?<svg><use href="#i-plus"/></svg></summary><p>Sí. Sin permanencia mínima ni cargos ocultos. Te das de baja escribiéndonos.</p></details>
+      <details><summary>¿Quién está detrás?<svg><use href="#i-plus"/></svg></summary><p>TRAMA DIGITAL S.R.L., empresa argentina de tecnología. Si necesitás asesoramiento profesional, con tu acuerdo te derivamos a un estudio de contadores matriculados.</p></details>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 14 · HABLEMOS                                                       -->
+  <!-- =================================================================== -->
+  <section class="stick" id="hablemos" data-theme="cream">
+    <figure class="stick__img"><img src="img/foto-entusiasta.webp" alt="Hombre entusiasmado mostrando su celular" loading="lazy"></figure>
+    <div class="stick__card">
+      <h2 class="t-display js-split">Vos trabajá.</h2>
+      <p class="t-h2 stick__sub">Nosotros nos ocupamos.</p>
+      <a class="btn-orb" href="https://wa.me/5491130909684?text=Hola%2C%20quiero%20empezar%20con%20Monotributo%20F%C3%A1cil" target="_blank" rel="noopener" data-cursor="Escribinos">
+        <span class="btn-orb__label">Empe<br>zar</span>
+        <svg class="btn-orb__arrow"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER con física ============ -->
+<footer class="footer" data-theme="bordo">
+  <div class="footer__top scallop scallop--down" style="--c: var(--mf-cream)"></div>
+  <nav class="footer__nav" aria-label="Pie de página">
+    <a href="#que-es" class="roll" data-roll>Qué es</a>
+    <a href="#servicios" class="roll" data-roll>Servicios</a>
+    <a href="#planes" class="roll" data-roll>Planes</a>
+    <a href="#preguntas" class="roll" data-roll>Preguntas</a>
+    <a href="https://wa.me/5491130909684" target="_blank" rel="noopener" class="roll" data-roll>WhatsApp 24/7</a>
+  </nav>
+  <p class="footer__giant" aria-hidden="true">Monotributo Fácil</p>
+  <div class="footer__physics" aria-hidden="true">
+    <span class="ball ball--mark"><img src="img/simbolo.svg" alt=""></span>
+    <span class="ball ball--o">Factura</span>
+    <span class="ball ball--w">VEP</span>
+    <span class="ball ball--o">CAE</span>
+    <span class="ball ball--c">ARCA</span>
+    <span class="ball ball--w">24/7</span>
+    <span class="ball ball--ico"><svg><use href="#i-wa"/></svg></span>
+    <span class="ball ball--c">Asesor</span>
+    <span class="ball ball--o ball--sm">QR</span>
+  </div>
+  <div class="footer__legal">
+    <p>© 2026 Monotributo Fácil · monotributofacil.com · Atención por WhatsApp 24/7</p>
+    <p>TRAMA DIGITAL S.R.L. · CUIT 33-71968479-9 · Av. Corrientes 1386, CABA</p>
+    <p>Información orientativa. Verificá siempre en ARCA. Monotributo Fácil no reemplaza el asesoramiento profesional.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+</script>
+<script src="js/main.js"></script>
+<script type="module" src="js/symbol3d.js"></script>
+</body>
+</html>

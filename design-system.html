@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monotributo Fácil — Design System v1.0</title>
+  <link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://use.typekit.net/vey8jmq.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    body { padding: 0 var(--gutter) 6rem; }
+    .ds-head { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-bottom: 2px solid var(--c-line); }
+    .ds-head img { width: 180px; }
+    .ds-head nav { display: flex; gap: 1.4rem; flex-wrap: wrap; font-weight: 700; font-size: .9rem; }
+    .ds-head nav a:hover { color: var(--mf-orange); }
+    .ds-hero { padding: 5rem 0 3rem; }
+    .ds-hero p { max-width: 62ch; margin-top: 1.2rem; font-size: var(--fs-lead); color: var(--c-ink-soft); }
+    .ds-sec { padding: 4rem 0; border-top: 2px solid var(--c-line); }
+    .ds-sec > header { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; margin-bottom: 2.4rem; }
+    .ds-sec > header p { color: var(--c-ink-soft); max-width: 70ch; }
+    .ds-n { font: 700 1rem/1 var(--font-display); color: var(--mf-orange); text-transform: uppercase; }
+    .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+    .sw { border-radius: var(--r-md); overflow: hidden; background: var(--mf-white); box-shadow: var(--sh-1); }
+    .sw__c { height: 130px; display: flex; align-items: flex-end; padding: .8rem; font-weight: 700; font-size: .8rem; }
+    .sw__m { padding: .8rem; font-size: .82rem; line-height: 1.45; }
+    .sw__m b { display: block; font-size: .95rem; }
+    .sw__m code { font-size: .75rem; color: var(--c-ink-muted); }
+    .sw--big { grid-column: span 2; } .sw--big .sw__c { height: 200px; font: 700 1.6rem/1 var(--font-display); text-transform: uppercase; }
+    .note { background: var(--mf-orange-100); border-left: 4px solid var(--mf-orange); padding: 1rem 1.2rem; border-radius: 0 var(--r-sm) var(--r-sm) 0; margin-top: 1.4rem; max-width: 80ch; }
+    .type-row { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: baseline; padding: 1.2rem 0; border-bottom: 1px dashed var(--c-line); }
+    .type-row code { font-size: .78rem; color: var(--c-ink-muted); }
+    .ramp { display: flex; flex-wrap: wrap; gap: 2.4rem; align-items: flex-end; }
+    .ramp figure { display: flex; flex-direction: column; gap: .6rem; font-size: .78rem; }
+    .ease { display: grid; grid-template-columns: 220px 1fr 120px; gap: 1.4rem; align-items: center; padding: .9rem 0; border-bottom: 1px dashed var(--c-line); }
+    .ease__track { height: 40px; border-radius: 99px; background: var(--mf-cream-200); position: relative; }
+    .ease__dot { position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: var(--mf-orange); transition: left 1.2s var(--e); }
+    .ease:hover .ease__dot, .ease.play .ease__dot { left: calc(100% - 36px); }
+    .ease code { font-size: .75rem; }
+    .demo { background: var(--mf-white); border-radius: var(--r-lg); padding: 2.4rem; display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; box-shadow: var(--sh-1); }
+    .demo--orange { background: var(--mf-orange); }
+    .demo--bordo { background: var(--mf-bordo); }
+    .demo-cap { font-size: .8rem; color: var(--c-ink-muted); margin: .8rem 0 2rem; }
+    .rule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .rule { background: var(--mf-white); border-radius: var(--r-md); padding: 1.4rem; box-shadow: var(--sh-1); }
+    .rule b { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+    .rule--no b { color: #b3261e; }
+    .rule--yes b { color: var(--c-success); }
+    .chip-demo { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .chat-demo { width: 340px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; background: #f3ebe1; border-radius: var(--r-md); }
+    .scallop-demo { height: 160px; background: var(--mf-bordo); position: relative; border-radius: var(--r-md); overflow: hidden; }
+    .scallop-demo .scallop { position: absolute; left: 0; right: 0; top: 0; --c: var(--mf-orange); animation: crawl 3s linear infinite; }
+    .scallop-demo .scallop--down { top: auto; bottom: 0; --c: var(--mf-cream); transform: none; animation-direction: reverse;
+      background: radial-gradient(circle at 50% 100%, var(--mf-cream) calc(var(--scallop-size) / 2 - .5px), transparent calc(var(--scallop-size) / 2)) 0 0 / var(--scallop-size) 100% repeat-x; }
+    @keyframes crawl { to { background-position: var(--scallop-size) 0; } }
+    .shadow-demo { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+    .shadow-demo div { width: 160px; height: 110px; background: var(--mf-white); border-radius: var(--r-md); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+    .radius-demo { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: flex-end; }
+    .radius-demo div { width: 110px; height: 110px; background: var(--mf-orange-200); display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
+    @media (max-width: 760px) { .ds-sec > header, .type-row, .ease { grid-template-columns: 1fr; } .sw--big { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8.5 6H18v9.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.9A8 8 0 1 1 8 19l-4 1Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1-1-2L9 8.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+</defs></svg>
+
+<header class="ds-head">
+  <img src="img/logo-canonico.svg" alt="Monotributo Fácil">
+  <nav><a href="#color">Color</a><a href="#tipo">Tipografía</a><a href="#recursos">Recursos</a><a href="#forma">Forma</a><a href="#motion">Movimiento</a><a href="#componentes">Componentes</a><a href="#voz">Voz</a><a href="index.html">Ver landing →</a></nav>
+</header>
+
+<section class="ds-hero">
+  <h1 class="t-display">Monotributo<br>Fácil</h1>
+  <p>Sistema construido a partir del Manual de marca, el Brandbook de comunicación y el Brochure de producto. En esta versión <b>el negro puro del manual se reemplaza por el bordo #441F00</b> en todos sus usos: texto, fondos oscuros, versión acromática y sombras. Los tokens viven en <code>css/tokens.css</code>.</p>
+</section>
+
+<!-- COLOR -->
+<section class="ds-sec" id="color">
+  <header><p class="ds-n">01 · Color</p><p>Naranja es el primario y debe dominar. Blanco es el secundario. Bordo es el complementario (reemplaza al negro). Los neutros crema vienen del brochure y funcionan como fondo de página.</p></header>
+  <div class="ds-grid">
+    <div class="sw sw--big"><div class="sw__c" style="background:#ff7b00;color:#fff">Naranja MF</div><div class="sw__m"><b>Primario</b>#FF7B00 · RGB 255/123/0<br>CMYK 0/62/94/0 · Pantone P 20-8 C<br><code>--mf-orange</code></div></div>
+    <div class="sw sw--big"><div class="sw__c" style="background:#441f00;color:#fff">Bordo</div><div class="sw__m"><b>Complementario (ex negro)</b>#441F00 · RGB 68/31/0<br>Texto, fondos oscuros, acromático<br><code>--mf-bordo</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#fff;border-bottom:1px solid var(--c-line)">Blanco</div><div class="sw__m"><b>Secundario</b>#FFFFFF<br><code>--mf-white</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#efeae3">Crema</div><div class="sw__m"><b>Fondo de página</b>#EFEAE3<br><code>--mf-cream</code></div></div>
+  </div>
+  <p class="demo-cap" style="margin-top:2rem">Escalas</p>
+  <div class="ds-grid">
+    <div class="sw"><div class="sw__c" style="background:#c75f00;color:#fff">700</div><div class="sw__m">#C75F00 · presionado<br><code>--mf-orange-700</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#e86f00;color:#fff">600</div><div class="sw__m">#E86F00 · hover<br><code>--mf-orange-600</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#ffb066">300</div><div class="sw__m">#FFB066 · cinta, detalles<br><code>--mf-orange-300</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#ffe9d4">100</div><div class="sw__m">#FFE9D4 · burbuja saliente<br><code>--mf-orange-100</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#2e1500;color:#fff">900</div><div class="sw__m">#2E1500 · sombra profunda<br><code>--mf-bordo-900</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#74431f;color:#fff">600</div><div class="sw__m">#74431F · texto secundario<br><code>--mf-bordo-600</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#a07b5f;color:#fff">400</div><div class="sw__m">#A07B5F · texto atenuado<br><code>--mf-bordo-400</code></div></div>
+    <div class="sw"><div class="sw__c" style="background:#e5ded4">Crema 200</div><div class="sw__m">#E5DED4 · fondos alternos<br><code>--mf-cream-200</code></div></div>
+  </div>
+  <p class="note"><b>Regla de proporción.</b> En cada pantalla el naranja ocupa la mayor superficie de color; el bordo se reserva para texto, contraste y secciones de pausa (seguridad, footer). Nunca usar #000 ni sombras negras: las sombras se tiñen de bordo (<code>--sh-1…3</code>).</p>
+</section>
+
+<!-- TIPOGRAFÍA -->
+<section class="ds-sec" id="tipo">
+  <header><p class="ds-n">02 · Tipografía</p><p><b>Dazzle Unicase</b> (Adobe Fonts, Rian Hughes / Device Fonts) para display, H1 y titulares, siempre en mayúsculas, como indica el manual. <b>Google Sans</b> para lectura. <b>Caveat</b> sólo para anotaciones manuscritas del collage.</p></header>
+  <div class="type-row"><code>Display · --fs-display<br>Dazzle Bold · lh .96 · máx. 8rem</code><p class="t-display">Vos trabajá.</p></div>
+  <div class="type-row"><code>H1 · --fs-h1<br>Dazzle Bold · lh 1</code><p class="t-h1">Nosotros nos ocupamos.</p></div>
+  <div class="type-row"><code>H2 · --fs-h2</code><p class="t-h2">Lo complejo, en simple.</p></div>
+  <div class="type-row"><code>H3 · --fs-h3<br>Dazzle Medium</code><p class="t-h3" style="font-weight:500">Tus impuestos, sin complicaciones.</p></div>
+  <div class="type-row"><code>Lead · --fs-lead<br>Google Sans Regular</code><p class="t-lead">Facturás, ves tu deuda, generás el pago y recibís las comunicaciones de ARCA escribiendo en un chat.</p></div>
+  <div class="type-row"><code>Body · --fs-body<br>Google Sans Regular · lh 1.5</code><p>Sin entrar a ARCA y sin instalar nada. Escribís ASESOR y te contesta alguien del equipo. Tu clave fiscal se usa una vez y no se guarda.</p></div>
+  <div class="type-row"><code>Anotación · --font-hand<br>Caveat Bold</code><p class="t-hand" style="font-size:2rem;color:var(--mf-orange-700)">mandás “hola” y listo</p></div>
+  <div class="type-row"><code>Pesos Dazzle</code><p style="font-family:var(--font-display);text-transform:uppercase;font-size:2.4rem;line-height:1.1"><span style="font-weight:300">Light 300</span> · <span style="font-weight:500">Medium 500</span> · <span style="font-weight:700">Bold 700</span></p></div>
+</section>
+
+<!-- RECURSOS -->
+<section class="ds-sec" id="recursos">
+  <header><p class="ds-n">03 · Recursos gráficos</p><p>El <b>festón</b> (fila de pestañas redondeadas) es el recurso gráfico de marca: reemplaza a cualquier corte recto entre secciones. Se usa hacia arriba o hacia abajo, en naranja, crema o bordo. El símbolo MF se usa como sticker y, en web, como objeto 3D extruido del vector oficial.</p></header>
+  <div class="scallop-demo"><div class="scallop scallop--down" style="top:0;transform:scaleY(-1);--c:var(--mf-orange)"></div><div class="scallop scallop--down"></div></div>
+  <p class="demo-cap">Clase <code>.scallop</code> · tamaño <code>--scallop-size</code> · color por <code>--c</code> · <code>.scallop--down</code> invierte.</p>
+  <div class="demo">
+    <img src="img/simbolo.svg" alt="" style="width:160px;filter:drop-shadow(var(--sh-sticker))">
+    <span class="sticker" style="position:static;background:var(--mf-orange);color:#fff;rotate:-6deg">Personas detrás del chat</span>
+    <span class="sticker" style="position:static;background:#fff;rotate:4deg">Facturación oficial ante ARCA</span>
+    <span class="sticker" style="position:static;background:var(--mf-bordo);color:var(--mf-cream);rotate:-2deg">Operado por TRAMA DIGITAL</span>
+    <div style="position:relative;width:200px;height:120px;background:#fff;box-shadow:var(--sh-2);padding:1rem"><span class="tape tape--tc"></span><p class="t-hand" style="font-size:1.6rem;margin-top:1.4rem">cinta + papel</p></div>
+  </div>
+  <p class="demo-cap">Stickers (pill con borde bordo y sombra <code>--sh-sticker</code>), cinta translúcida <code>.tape</code> y grano de papel global <code>.grain</code>.</p>
+</section>
+
+<!-- FORMA -->
+<section class="ds-sec" id="forma">
+  <header><p class="ds-n">04 · Forma y elevación</p><p>Formas blandas y redondeadas, coherentes con el símbolo. Sombras cálidas teñidas de bordo.</p></header>
+  <div class="radius-demo">
+    <div style="border-radius:var(--r-xs)">xs · 8</div><div style="border-radius:var(--r-sm)">sm · 14</div><div style="border-radius:var(--r-md)">md · 22</div><div style="border-radius:var(--r-lg)">lg · 32</div><div style="border-radius:var(--r-xl)">xl · 48</div><div style="border-radius:var(--r-pill);width:180px">pill</div>
+  </div>
+  <div class="shadow-demo" style="margin-top:2rem">
+    <div style="box-shadow:var(--sh-1)">--sh-1</div><div style="box-shadow:var(--sh-2)">--sh-2</div><div style="box-shadow:var(--sh-3)">--sh-3</div><div style="box-shadow:var(--sh-sticker)">--sh-sticker</div>
+  </div>
+</section>
+
+<!-- MOTION -->
+<section class="ds-sec" id="motion">
+  <header><p class="ds-n">05 · Movimiento</p><p>Lenguaje elástico y táctil: las cosas <b>se pegan, rebotan y se despegan</b>. Pasá el mouse por cada fila para ver la curva. Todo respeta <code>prefers-reduced-motion</code> y hay un interruptor visible de “Movimiento”.</p></header>
+  <div class="ease" style="--e:var(--ease-pop)"><code>--ease-pop<br>cubic-bezier(.34,1.56,.64,1)</code><div class="ease__track"><i class="ease__dot"></i></div><span>Stickers, botones, entradas</span></div>
+  <div class="ease" style="--e:var(--ease-pop-soft)"><code>--ease-pop-soft<br>cubic-bezier(.34,1.25,.64,1)</code><div class="ease__track"><i class="ease__dot"></i></div><span>Rebote sutil</span></div>
+  <div class="ease" style="--e:var(--ease-ripple)"><code>--ease-ripple<br>cubic-bezier(.3,.45,.3,1)</code><div class="ease__track"><i class="ease__dot"></i></div><span>Ripple del orbe (1.3s)</span></div>
+  <div class="ease" style="--e:var(--ease-out)"><code>--ease-out<br>cubic-bezier(.16,.84,.3,1)</code><div class="ease__track"><i class="ease__dot"></i></div><span>Reveals de texto</span></div>
+  <div class="ease" style="--e:var(--ease-expo)"><code>--ease-expo<br>cubic-bezier(.22,1,.36,1)</code><div class="ease__track"><i class="ease__dot"></i></div><span>Imágenes, menús</span></div>
+  <div class="ease" style="--e:var(--ease-in-out)"><code>--ease-in-out<br>cubic-bezier(.65,0,.35,1)</code><div class="ease__track"><i class="ease__dot"></i></div><span>Telones, roll de letras</span></div>
+  <div class="note"><b>Duraciones:</b> 0.18 · 0.3 · 0.45 · 0.8 · 1.3 s (<code>--dur-1…5</code>). <b>Stagger de letras:</b> 35 ms. <b>Patrones de la landing:</b> preloader con telón festoneado y símbolo que gira en 3D; titulares por letra con rebote; parallax de collage a distintas velocidades; lista que se tacha con el scroll; dos cintas rectas cruzadas con marquesina que acelera con la velocidad de scroll (texto HTML, nunca deformado sobre una curva); slider con disco que gira; telón curvo; scroll horizontal fijado con palabras gigantes; chats que se escriben solos; insignias que caen con rebote; pelotas con física en el footer.</div>
+</section>
+
+<!-- COMPONENTES -->
+<section class="ds-sec" id="componentes">
+  <header><p class="ds-n">06 · Componentes</p><p>Todos con estados hover reales; pasá el mouse.</p></header>
+
+  <div class="demo">
+    <a class="btn-pill" href="#componentes"><svg class="ico"><use href="#i-wa"/></svg><span class="roll" data-roll>Empezar por WhatsApp</span></a>
+    <a class="btn-pill" href="#componentes"><span class="roll" data-roll>Consultar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    <a class="btn-orb" href="#componentes"><span class="btn-orb__label">Escri<br>binos</span><svg class="btn-orb__arrow"><use href="#i-arrow"/></svg></a>
+    <span class="pill-label">No somos</span>
+    <span class="pill-label pill-label--dark">Planes</span>
+    <span class="pill-label pill-label--orange">Somos</span>
+  </div>
+  <p class="demo-cap">Botón pill (hover: invierte + roll de letras + flecha a 45°) · Orbe con ripple desde el punto de entrada, anillo punteado que rota 24° y flecha a 45° · Etiquetas (sólo como rótulo de contenido; la landing no usa eyebrows sobre los titulares).</p>
+
+  <div class="demo demo--orange">
+    <a class="btn-orb btn-orb--light" href="#componentes"><span class="btn-orb__label">Ver<br>más</span><svg class="btn-orb__arrow"><use href="#i-arrow"/></svg></a>
+    <a class="btn-pill btn-pill--light" href="#componentes"><span class="roll" data-roll>Elegir plan</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    <div class="chat-demo">
+      <div class="bubble bubble--out">FACTURA</div>
+      <div class="bubble bubble--in">¿A quién le facturás? Pasame el CUIT o escribí <b>CF</b>.</div>
+      <div class="typing"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <p class="demo-cap">Sobre naranja: orbe claro (ripple bordo) · Burbujas de chat: saliente <code>--mf-orange-100</code>, entrante blanco, indicador “escribiendo”.</p>
+
+  <div class="ds-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+    <article class="channel"><div class="channel__ico"><svg><use href="#i-invoice"/></svg></div><h3 class="t-h3">Card de canal</h3><p>Hover: sube, rota −1° y el ícono gira y se rellena.</p></article>
+    <article class="cost" style="--r:-3deg"><svg class="ico-lg"><use href="#i-bell"/></svg><h3>Card nota</h3><p>Rotada en reposo; en hover se endereza y sube.</p></article>
+    <div class="badge-drop" style="max-width:240px"><svg class="ico-lg"><use href="#i-lock"/></svg><b>Insignia</b><span>Entra cayendo con rebote</span></div>
+  </div>
+  <p class="demo-cap">Íconos: línea naranja, trazo 1.8, terminaciones redondeadas, caja 24 px.</p>
+</section>
+
+<!-- VOZ -->
+<section class="ds-sec" id="voz">
+  <header><p class="ds-n">07 · Voz y tono</p><p>Cercano, claro, calmo, con respaldo, resolutivo. Voseo rioplatense. La marca no vende trámites: <b>vende tranquilidad</b>.</p></header>
+  <div class="rule-grid">
+    <div class="rule rule--yes"><b>✓ Así</b>“No necesitás entender de impuestos. Nosotros nos ocupamos.”</div>
+    <div class="rule rule--no"><b>✕ Así no</b>“Optimizá tu gestión tributaria con nuestra plataforma integral.”</div>
+    <div class="rule rule--yes"><b>✓ Así</b>“Escribís ASESOR y te contesta una persona.”</div>
+    <div class="rule rule--no"><b>✕ Así no</b>“Nuestro chatbot con IA resolverá tus consultas.”</div>
+    <div class="rule rule--yes"><b>✓ Titulares</b>Dazzle, mayúsculas, frases cortas con punto final.</div>
+    <div class="rule rule--no"><b>✕ Logo</b>No rotar, recolorear, recortar, deformar ni agregar sombras o efectos al logotipo.</div>
+  </div>
+  <p class="note">Mensajes clave: “Vos trabajá. Nosotros nos ocupamos.” · “Menos trámites. Más tiempo para vos.” · “Lo complejo, en simple.” · “Tecnología para hacerlo fácil. Profesionales para hacerlo bien.” · “De ARCA nos ocupamos nosotros.”</p>
+</section>
+
+<script>
+  // roll de letras + ripple desde el punto de entrada (mismo comportamiento que la landing)
+  document.querySelectorAll('[data-roll]').forEach((el) => {
+    const t = el.textContent; el.setAttribute('aria-label', t); el.textContent = '';
+    [...t].forEach((c, i) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); el.appendChild(s); });
+  });
+  document.querySelectorAll('.btn-orb').forEach((b) => b.addEventListener('pointerenter', (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    b.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  }));
+  document.querySelectorAll('.ease').forEach((r) => r.addEventListener('click', () => r.classList.toggle('play')));
+</script>
+</body>
+</html>
