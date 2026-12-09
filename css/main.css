@@ -569,7 +569,7 @@ a:hover > .roll .ch, a.roll:hover .ch, button:hover > .roll .ch { animation: rol
   .hero__title .line { white-space: normal; }
   .hero__stage { min-height: 74svh; }
   .hero__arc { top: 6%; }
-  .hero__person { width: 116vw; }
+  .hero__person { width: min(116vw, 540px); }
   .hero__scroll { display: none; }
   .hero__bubble { font-size: .78rem; }
   .hero__bubble--a { left: 3%; top: 30%; }
